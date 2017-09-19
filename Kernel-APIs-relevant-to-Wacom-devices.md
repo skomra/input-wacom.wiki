@@ -8,7 +8,20 @@ The first thing we'll want to do when writing an application that utilizes Wacom
 Then (for our example code purposes) we'll then check if that name starts with "Wacom". We'll use the the path that you find (eg. <code>/dev/input/event5</code>) as a command line argument for the rest of the applications in these kernel code examples. 
 
 ### Find Supported Events ###
-To read events from our device, we'll need to know which event codes our device supports. The exaple code for this section is found in <code>supported-event-types.c</code>. 
+To utilize events from our device, we'll need to know which event codes our device supports.
+
+The example code for this section is <code>supported-event-types.c</code>. 
+
+<pre>
+$ gcc -o supported-event-types supported-event-types.c
+$ sudo ./supported-event-types /dev/input/event5
+
+</pre>
+
+This program will just display the integer event codes. To find the meaning of these hex constants, see the event code hex constants in [input-event-codes.h](https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h) in the linux kernel source code. 
+
+The example code loops over each type of event. Inside each type we use an inner loop to check to see if our device supports each particular code:
+
 <pre>
                         for (code = 0; code < KEY_MAX; code++) {
                                 if (test_bit(code, bit[type])) {
@@ -19,12 +32,43 @@ To read events from our device, we'll need to know which event codes our device 
 			}
 </pre>
 
-This program will just display the integer event codes. To find the meaning of these hex constants, see the event code hex constants in [input-event-codes.h](https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h) in the linux kernel source code. 
+For example the Wacom Intuos Pro supports (among others) events of type 3 and codes 0,1,2:
+<pre>
+  ...
+  Events of type 3
+		Event code 0
+			Value   6266
+			Min        0
+			Max    44704
+			Fuzz       4
+			Resolution     200
+		Event code 1
+			Value  16062
+			Min        0
+			Max    27940
+			Fuzz       4
+			Resolution     200
+		Event code 2
+			Value      0
+			Min     -900
+			Max      899
+			Resolution     280
+     ...
+</pre>
+These codes are ABS_X, ABS_Y, and ABS_Z respectively. Use the example code to see the rest of the event types your device supports.
 
 ### Read Kernel Events ###
 
-To read events from the kernel we can read their file descriptor which is available at /dev/input/eventX, where X is replaced by an integer you found with the "devices" program from the first example program. Use this path as a command line argument to the "pressure" executable.
+Now that we know which event types and codes our device supports we'll read these events as they stream from the kernel.
 
+To read events from the kernel we can read their file descriptor which is available at /dev/input/eventX, where X is replaced by an integer you found with the "devices" program from the first example program. Again, use this path as a command line argument to the "pressure" executable.
+
+<pre>
+$ gcc -o find-pressure find-pressure.c -lX11 -lXi && ./find-pressure
+$ sudo ./pressure /dev/input/eventX (eg sudo ./pressure /dev/input/event5)
+</pre>
+
+<pre>
 fd = open(argv[1], O_RDONLY)
 while (1) {
 	sz = read(fd, events, sizeof(struct input_event) * 128);
@@ -39,7 +83,7 @@ while (1) {
                                 events[i].value);
                 }
 }
-
+</pre>
 
 Compile and run pressure.c like this:
 gcc -o pressure pressure.c
