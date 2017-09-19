@@ -1,13 +1,15 @@
-The first thing we'll want to do when writing an application that utilizes Wacom devices at the kernel level is to see which devices are available. To do this we'll use EVIOCGNAME to examine the name of each device in /dev/input.
+>Note: make sure you run all of these kernel code examples as sudo.
 
+### Find Wacom kernel devices ###
+The first thing we'll want to do when writing an application that utilizes Wacom devices at the kernel level is to see which devices are available. You'll find the example code to do this in <code>devices.c</code>. <code>devices.c</code> uses EVIOCGNAME to examine the name of each device in <code>/dev/input</code>:
+<pre>
                 ioctl(fd, EVIOCGNAME(sizeof(name)), name);
+</pre>
+Then (for our example code purposes) we'll then check if that name starts with "Wacom". We'll use the the path that you find (eg. <code>/dev/input/event5</code>) as a command line argument for the rest of the applications in these kernel code examples. 
 
-Then we'll then check if that name starts with "Wacom". Use this path that you find as a command line argument for the rest of the applications in these kernel code examples. Also, make sure you run all of these code examples as sudo.
-
-
-### Section ###
-To read events from our device, we'll need to know which event codes our device supports. This program will just display the integer event codes. To find the meaning of these hex constants, see the event code hex constants in input-event-codes.h in the linux kernel source code. 
-
+### Find Supported Events ###
+To read events from our device, we'll need to know which event codes our device supports. The exaple code for this section is found in <code>supported-event-types.c</code>. 
+<pre>
                         for (code = 0; code < KEY_MAX; code++) {
                                 if (test_bit(code, bit[type])) {
                                         printf("                Event code %d\n", code);
@@ -15,7 +17,11 @@ To read events from our device, we'll need to know which event codes our device 
                                                 print_absdata(fd, code);
                                 }
 			}
-### Section ###
+</pre>
+
+This program will just display the integer event codes. To find the meaning of these hex constants, see the event code hex constants in [input-event-codes.h](https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h) in the linux kernel source code. 
+
+### Read Kernel Events ###
 
 To read events from the kernel we can read their file descriptor which is available at /dev/input/eventX, where X is replaced by an integer you found with the "devices" program from the first example program. Use this path as a command line argument to the "pressure" executable.
 
