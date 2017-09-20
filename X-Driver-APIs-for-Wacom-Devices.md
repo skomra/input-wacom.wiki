@@ -1,5 +1,4 @@
 ### Finding Wacom Devices ###
-(xinput list wacom devices.c)
 
 To work with X level events from a Wacom tablet you'll need to first see which tablet devices are available. To do this we'll just use <code>XIQueryDevice()</code> with the <code>XIAllDevices</code> const value. 
 
