@@ -38,9 +38,21 @@ As you can see <code>XIQueryDevice</code> lets us know what Wacom devices we hav
 
 Our next demo application we will focus on getting events from the Pen stylus device (id 16 above). As an example method of getting device events, this approach can easily be extended to the other device types.  
 
+To work with the X Server we'll need to first get the display and then create an X window with XCreateSimpleWindow.
+
+<pre>
+	dpy = XOpenDisplay(NULL);
+        Window win = XCreateSimpleWindow(dpy, DefaultRootWindow(dpy), 0, 0, 1200,
+                800, 0, 0, WhitePixel(dpy, 0));
+</pre>
+
 To get the X events for this Wacom Pen device we'll find a device that ends with the word "stylus" (similar to the string matching used above). Once we have located the stylus device we will set the deviceid on our XIEventMask with it. Our event mask requests XI_RawMotion events so we'll also set that part of the mask here as well:
 
 <pre>
+        stylus  = find_stylus(dpy, XIAllDevices);
+        if (stylus)
+                mask.deviceid = stylus;
+...
         XISetMask(mask.mask, XI_RawMotion);
 
         XISelectEvents(dpy, DefaultRootWindow(dpy), &mask, 1);
