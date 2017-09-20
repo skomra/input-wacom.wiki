@@ -66,6 +66,8 @@ Now that we've requested the events we just need to process them once they are s
 > Note: These events make use of the [Xlib cookie](http://who-t.blogspot.com/2009/07/xlib-cookie-events.html).
 
 
+Here is a single example event output by this program:
+
 <pre>
  device: 16 event type: 17
  raw valuator 0: 21519.000000
