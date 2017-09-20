@@ -1,6 +1,6 @@
 ### Finding Wacom Devices ###
 
-To work with X level events from a Wacom tablet you'll need to first see which tablet devices are available. To do this we'll just use <code>XIQueryDevice()</code> with the <code>XIAllDevices</code> const value. 
+To work with X events from a Wacom tablet you'll need to first see which tablet devices are available. To do this we'll just use <code>XIQueryDevice()</code> with the <code>XIAllDevices</code> const value. 
 
 <pre>
         devices = XIQueryDevice(display, XIAllDevices, &ndevices);
@@ -16,7 +16,7 @@ To work with X level events from a Wacom tablet you'll need to first see which t
 
 </pre>
 
-Then, for our purposes, we'll just check to see if the <code>device.name</code> begins with Wacom.
+Then, for our purposes here, we'll just check to see if the <code>device.name</code> begins with Wacom.
 
 <pre>
 $ gcc -o xinput-list-wacom-devices xinput-list-wacom-devices.c -lX11 -lXi
@@ -32,9 +32,39 @@ As you can see <code>XIQueryDevice</code> lets us know what Wacom devices we hav
 
 ### Getting X Events ###
 
-Our next demo application we will focus on getting events from the Pen stylus device (id 16 above). This approach can easily be extended to the other device types.  
+Our next demo application we will focus on getting events from the Pen stylus device (id 16 above). As an example method of getting device events, this approach can easily be extended to the other device types.  
 
-To get the X events for a Wacom device we'll 
+To get the X events for this Wacom Pen device we'll find a device that ends with the word "stylus" (similar to the string matching used above). Once we have located the stylus device we will set the deviceid on our XIEventMask with it. Our event mask requests XI_RawMotion events so we'll also set that part of the mask here as well:
+
+<pre>
+        XISetMask(mask.mask, XI_RawMotion);
+
+        XISelectEvents(dpy, DefaultRootWindow(dpy), &mask, 1);
+</pre>
+
+After that we send the mask to <code>XISelectEvents()</code> and register for events on the <code>DefaultRootWindow</code>.
+
+Now that we've requested the events we just need to process them once they are sent to us. We'll read the events in a loop.
+
+<pre>
+    while(1) {
+        XGenericEventCookie *cookie = &ev.xcookie;
+
+        XNextEvent(dpy, &ev);
+        if (cookie->type != GenericEvent ||
+            cookie->extension != xi_opcode ||
+            !XGetEventData(dpy, cookie))
+            continue;
+
+        if (cookie->evtype == XI_RawMotion)
+                print_rawmotion(cookie->data);
+
+        XFreeEventData(dpy, cookie);
+    }
+
+</pre>
+> Note: These events make use of the [Xlib cookie](http://who-t.blogspot.com/2009/07/xlib-cookie-events.html).
+
 
 <pre>
  device: 16 event type: 17
