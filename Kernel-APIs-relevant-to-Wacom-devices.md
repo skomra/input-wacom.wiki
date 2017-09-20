@@ -6,7 +6,7 @@ Wacom tablets generally create 3 types of kernel devices: Pen devices, Touch Dev
 
 #### Events ####
 
-In the linux kernel source you can find that an input event has the struct format:
+You get values from a device in the form of events. In the linux kernel source you can find that an input event has the struct format:
 
 <pre>
 struct input_event {
@@ -17,7 +17,9 @@ struct input_event {
 };
 </pre>
 
-In Linux, tablet events are interpreted by the kernel and those events are emitted using event codes found in the kernel source tree at include/uapi/linux/input-event-codes.h  (include/uapi/linux/input.h in older kernels).  Beyond their timestamp, events are composed of types, codes and values.
+So in Linux, tablet events are interpreted by the kernel and those events are emitted as <code>input_event</code>s. 
+
+Beyond their timestamp, events have three components: types, codes and values. The constants which label the values in an input_event are found in the kernel source tree at include/uapi/linux/input-event-codes.h  (include/uapi/linux/input.h in older kernels).
 
 #### Types ####
 Types are broad categories. Here an annotated list of types from input.h:
@@ -42,7 +44,7 @@ For Wacom tablet devices, KEY events give you information about which type of to
 
 #### Codes ####
 
-If you have a Wacom tablet, a quick way to see which event codes it supports is to use the utility evtest, which is available in most Linux distributions. Here is an example list of codes for one tablet:
+Codes let you know how to interpret the values you get from the kernel. If you have a Wacom tablet, a quick way to see which event codes it supports is to use the utility evtest, which is available in most Linux distributions. Here is an example list of codes for one tablet:
 
 <pre>
   Event type 0 (EV_SYN)
