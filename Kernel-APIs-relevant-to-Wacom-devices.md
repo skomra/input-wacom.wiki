@@ -19,7 +19,7 @@ struct input_event {
 
 So in Linux, tablet events are interpreted by the kernel and those events are emitted as <code>input_event</code>s. 
 
-Beyond their timestamp, events have three components: types, codes and values. The constants which label the values in an input_event are found in the kernel source tree at include/uapi/linux/input-event-codes.h  (include/uapi/linux/input.h in older kernels).
+Beyond their timestamp, events have three components: types, codes and values. The constants which label the values in an input_event are found in the kernel source tree at <code>include/uapi/linux/input-event-codes.h</code>  (<code>include/uapi/linux/input.h </code> in older kernels).
 
 #### Types ####
 Types are broad categories. Here an annotated list of types from input-event-codes.h:
