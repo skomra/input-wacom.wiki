@@ -46,7 +46,11 @@ To work with the X Server we'll need to first get the display and then create an
                 800, 0, 0, WhitePixel(dpy, 0));
 </pre>
 
-To get the X events for this Wacom Pen device we'll find a device that ends with the word "stylus" (similar to the string matching used above). Once we have located the stylus device we will set the deviceid on our XIEventMask with it. Our event mask requests XI_RawMotion events so we'll also set that part of the mask here as well:
+> old: To get the X events for this Wacom Pen device we'll find a device that ends with the word "stylus" (similar to the string matching used above). Once we have located the stylus device we will set the deviceid on our XIEventMask with it.
+
+Next to get events well want to select a device to get the events from. To find a Wacom device we'll iterate over the X server's list of devices until we find a device that ends with the substring "stylus". Note there are other (better) ways to find the stylus and this method will only find the first/last stylus. You'll want to do more sophisticated device selection in your application. To get the list of devices we'll call XIQuerryDeivce with the display, the constant XIAllDevices, and an int which will serve as a return value for the number of devices.
+
+Our event mask requests XI_RawMotion events so we'll also set that part of the mask here as well:
 
 <pre>
         stylus  = find_stylus(dpy, XIAllDevices);
