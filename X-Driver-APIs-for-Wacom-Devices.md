@@ -1,3 +1,7 @@
+Note that this guide is based in part on the Peter Hutterer's [xi2 recipes](https://www.google.com/search?client=ubuntu&hs=8Zi&channel=fs&q=xi2+recipes+site:http://who-t.blogspot.com&spell=1&sa=X&ved=0ahUKEwj1oajw_I7WAhWDxYMKHcumAEQQvwUIJSgA&biw=1535&bih=1071
+
+
+
 ### Finding Wacom Devices ###
 
 To work with X events from a Wacom tablet you'll need to first see which tablet devices are available. To do this we'll just use <code>XIQueryDevice()</code> with the <code>XIAllDevices</code> const value. 
@@ -77,3 +81,7 @@ Here is a single example event output by this program:
  raw valuator 4: 12.000000
  raw valuator 5: -900.000000
 </pre>
+
+### Device info ###
+
+To know what these valuators represent we'll need to take a step back and look at how we get the device information for this device.
