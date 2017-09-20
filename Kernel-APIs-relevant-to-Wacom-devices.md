@@ -40,7 +40,7 @@ Types are broad categories. Here an annotated list of types from input-event-cod
 #define EV_MAX	0x1f
 </pre>
 
-For Wacom tablet devices, KEY events give you information about which type of tool is being used on the tablet (Pen, Eraser, Airbrush etc.). Information about the position of the device is given using <code>EV_ABS</code> events. Some of these include x/y coordanates, and pressure.
+For Wacom tablet devices, <code>EV_KEY</code> events give you information about which type of tool is being used on the tablet (Pen, Eraser, Airbrush etc.). Information about the position of the device is given using <code>EV_ABS</code> events. Some of these include x/y coordanates, and pressure.
 
 #### Codes ####
 
