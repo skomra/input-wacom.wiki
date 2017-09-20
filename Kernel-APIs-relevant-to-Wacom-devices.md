@@ -95,7 +95,7 @@ Codes let you know how to interpret the values you get from the kernel. If you h
 
 #### Values ####
 
-Values have a Minimum and a Maximum which can be read from the kernel. Here's the example values for device at code (ABS_X). 
+Values have a Minimum and a Maximum which can be read from the kernel. Here's the example values for device at code (<code>ABS_X</code>). 
 
 <pre>
   Event type 3 (EV_ABS)
