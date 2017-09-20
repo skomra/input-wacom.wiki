@@ -100,10 +100,12 @@ while (1) {
 </pre>
 
 Compile and run pressure.c like this:
+<pre>
 gcc -o pressure pressure.c
 sudo ./event-log /dev/input/eventX
+</pre>
 
-The pressure.c program displays the values of X, Y, and Pressure in separate columns. You can find the values of other event codes (tilt etc.) by adding checks for them in the event loop. Their event codes are found in input-event-codes.h (linked above).
+The pressure.c program displays the values of X, Y, and Pressure in separate columns. You can find the values of other event codes (tilt etc.) by adding checks for them in the event loop. Their event codes are found in [input-event-codes.h](https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h).
 
 <pre>
 Example output:
@@ -122,14 +124,16 @@ The previous code examples demonstrate the core of how you would need to read ta
 
 ### Check Pre-existing Values with ioctls ###
 
-In the first program, we read the value of events as they came to our program from /dev/input. In certain circumstances we'll want to check values from the tablet that existed before we started our application . To do this we'll need to use an ioctl. To be specific, we'll make use of the EVIOCGBIT macro inside an ioctl call. Then we'll check the event codes that we're interested in. Specifically we're looking for the value of input_absinfo.value for the axes we are interested in.
+In the first program, we read the value of events as they came to our program from <code>/dev/input</code>. In certain circumstances we'll want to check values from the tablet that existed before we started our application . To do this we'll need to use an ioctl. To be specific, we'll make use of the EVIOCGBIT macro inside an ioctl call. Then we'll check the event codes that we're interested in. Specifically we're looking for the value of input_absinfo.value for the axes we are interested in.
 
+<pre>
 for (i = 0; i < ABS_MAX; i++) {
 	ioctl(fd, EVIOCGABS(i), &abs_feat)
 	printf("existing axis %i value: %d\n", i, abs_feat.value);
 }
+</pre>
 
-Again the event codes are in input-event-codes.h.
+Again the event codes are in [input-event-codes.h](https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h).
 
 ### Check the the tablet mode (LED) ###
 
