@@ -125,7 +125,7 @@ Once we have the cookie we'll parse and display the valuators that are in the co
 
 ### Touch ###
 
-For touch, we can use almost exatly the same method. In the code for the pen we'll just substitute "touch" for "stylus". The valuators available from the touch device are 
+For touch, we can use almost exatly the same method. In the code for the pen we'll just substitute "touch" for "stylus". The valuators available from the a touch device on an opaque tablet are 'Abs X' and 'Abs Y'. 
 
 ### Pad Events ###
 
