@@ -21,10 +21,10 @@ If you would like to start working with the reference implementation of the Wayl
 
 The following links offer different strategies for building Weston:
 
-https://blogs.s-osg.org/kick-waylands-tires-wayland-build-tools/
-https://github.com/wespelee/Wayland/blob/master/wayland-build-fedora.sh
-https://cgit.freedesktop.org/wayland/wayland-build-tools/tree/README
-https://wayland.freedesktop.org/building.html
+* https://blogs.s-osg.org/kick-waylands-tires-wayland-build-tools/
+* https://github.com/wespelee/Wayland/blob/master/wayland-build-fedora.sh
+* https://cgit.freedesktop.org/wayland/wayland-build-tools/tree/README
+* https://wayland.freedesktop.org/building.html
 
 To start, we would recommend building Weston in a user directory (and starting from a VT terminal[A]) as opposed to replacing your system's existing display server.
 
