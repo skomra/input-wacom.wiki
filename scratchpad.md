@@ -12,6 +12,8 @@ In release 3.24, GNOME added Wayland support for Wacom settings and tablet handl
 
 However, as a practical matter, applications that use Wacom devices are still at work on support for Wayland. Krita has postponed support for Wayland until at least 2019 <sup>[*](#Krita)</sup>. GIMP still lacks full Wayland support <sup>[*](#GIMP)</sup>.
 
+****Switching back to Xorg:****
+
 The good news is that most distributions that ship with Wayland as the default support switching back to the Xorg display server. On many distributions you can accomplish this by selecting an option at the login screen. See [this example](https://askubuntu.com/questions/961304/how-do-you-switch-from-wayland-back-to-xorg-in-ubuntu-17-10) for how to switch on Ubuntu 17.10.
 
 For Developers:
