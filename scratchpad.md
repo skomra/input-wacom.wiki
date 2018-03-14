@@ -34,4 +34,5 @@ Footnotes:
 <a name="Tangent">Note that VT terminal numbering has changed in Ubuntu with the switch to Wayland</a>- https://askubuntu.com/questions/979027/how-do-i-switch-between-console-mode-and-gui-in-17-10
 
 <a name="Krita">Krita</a>: https://krita.org/en/about/krita-roadmap-2017-2019/
+
 <a name="GIMP">GIMP</a>: https://www.gimp.org/news/2017/12/12/gimp-2-9-8-released/
